@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Letter For Tejal ❤️</title>
+<meta name="claude:search" content="A personal goodbye letter web page for a best friend at the end of college. It opens with a tap-to-open envelope, then reveals a heartfelt message paragraph by paragraph with soft floating hearts. Soft ocean-blue and aqua design, works in light and dark mode. Similar to a digital greeting card or love letter.">
+<style>
+:root{
+  --bg1:#f0faff; --bg2:#e0f4fb; --bg3:#e8eeff; --card:#ffffff; --ink:#2c4150; --soft:#5f7f91;
+  --accent:#1e9ac9; --accent2:#6fd6d0; --line:#c9e8f3; --shadow:rgba(30,154,201,.16);
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg1:#0e1a22; --bg2:#13242e; --card:#182b36; --ink:#e6f4fa; --soft:#9cc0d0;
+    --accent:#5cc4ee; --accent2:#3aa89f; --line:#27404e; --shadow:rgba(0,0,0,.45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#0e1a22; --bg2:#13242e; --card:#182b36; --ink:#e6f4fa; --soft:#9cc0d0;
+  --accent:#5cc4ee; --accent2:#3aa89f; --line:#27404e; --shadow:rgba(0,0,0,.45);
+  color-scheme: dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3,var(--bg2))) fixed;
+  font-family:Georgia,"Times New Roman",serif; line-height:1.75;
+  overflow-x:hidden;
+}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts span{position:absolute;bottom:-40px;opacity:0;animation:rise linear infinite}
+@keyframes rise{
+  0%{transform:translateY(0) rotate(0);opacity:0}
+  10%{opacity:.55}
+  100%{transform:translateY(-110vh) rotate(25deg);opacity:0}
+}
+/* Cover */
+#cover{
+  position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:24px;
+  background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3,var(--bg2)));
+  transition:opacity .8s ease, visibility .8s;
+}
+#cover.gone{opacity:0;visibility:hidden}
+.env{font-size:84px;animation:pulse 2s ease-in-out infinite;filter:drop-shadow(0 8px 14px var(--shadow))}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+#cover h1{font-size:clamp(26px,7vw,40px);margin:18px 0 6px;font-weight:700}
+#cover p{margin:0 0 28px;color:var(--soft);font-style:italic}
+button.open{
+  font:inherit;font-size:18px;color:#fff;border:0;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  padding:14px 34px;border-radius:999px;box-shadow:0 10px 24px var(--shadow);
+}
+button.open:active{transform:scale(.97)}
+/* Letter */
+main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:40px 20px 80px}
+.paper{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:34px 26px;box-shadow:0 18px 50px var(--shadow);
+}
+.head{text-align:center;margin-bottom:26px}
+.head .big{font-size:42px}
+.head h2{margin:6px 0 0;font-size:clamp(24px,6vw,32px);color:var(--accent);background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.head small{color:var(--soft);font-style:italic}
+.paper p{margin:0 0 22px;font-size:clamp(17px,4.4vw,19px);opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.paper p.show{opacity:1;transform:none}
+.paper p.lead{font-size:clamp(20px,5.2vw,23px);font-weight:700;color:var(--accent)}
+.paper p.key{text-align:center;font-size:clamp(20px,5.2vw,24px);font-weight:700;color:var(--accent);
+  padding:18px 8px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.paper p.final{text-align:center;font-size:clamp(19px,5vw,22px);font-style:italic;margin-bottom:0;color:var(--accent)}
+footer{text-align:center;margin-top:26px;color:var(--soft);font-size:14px}
+button.again{font:inherit;background:none;border:1px solid var(--line);color:var(--accent);
+  padding:8px 18px;border-radius:999px;cursor:pointer;margin-top:10px}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:blobmove 18s ease-in-out infinite}
+.b1{width:340px;height:340px;background:#a8e0f5;top:-90px;left:-90px}
+.b2{width:310px;height:310px;background:#b9c9ff;bottom:-70px;right:-70px;animation-duration:22s;animation-delay:-6s}
+.b3{width:260px;height:260px;background:#b5f0e6;top:42%;left:55%;animation-duration:26s;animation-delay:-10s}
+@keyframes blobmove{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,40px) scale(1.15)}66%{transform:translate(-40px,70px) scale(.95)}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .blob{opacity:.22}}
+:root[data-theme="dark"] .blob{opacity:.22}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px 3px var(--accent2);opacity:0;animation:twinkle ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+.petal{position:absolute;top:-30px;opacity:0;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.8}100%{transform:translate(var(--sx),108vh) rotate(360deg);opacity:0}}
+#cover{background:transparent}
+main{opacity:0;transition:opacity 1s ease .3s}
+body.open main{opacity:1}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}.spark,.petal{display:none}}
+.awards{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+.award{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 10px 28px var(--shadow);opacity:0;transform:translateY(22px) scale(.97);transition:opacity .8s ease,transform .8s ease}
+.award.show{opacity:1;transform:none}
+.award>span{font-size:34px;flex:none}
+.award b{display:block;font-size:clamp(16px,4.3vw,18px);color:var(--accent)}
+.award i{display:block;font-size:clamp(14px,3.8vw,15px);color:var(--soft);margin-top:2px}
+.award.ahead{flex-direction:column;text-align:center;background:linear-gradient(135deg,var(--card),var(--bg2));gap:4px}
+.award.ahead h3{margin:0;font-size:clamp(22px,6vw,28px);color:var(--accent)}
+.award.ahead small{color:var(--soft);font-style:italic;font-size:15px}
+.award.best{border:2px solid var(--accent2);background:linear-gradient(135deg,var(--card),var(--bg2),var(--card));background-size:200% 200%;animation:shine 4s ease-in-out infinite}
+.award.best>span{font-size:44px;animation:bounce 2.4s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){.award.best,.award.best>span{animation:none}}
+.secret{margin-top:36px;text-align:center}
+button.heart{font-size:48px;background:none;border:0;cursor:pointer;padding:6px;animation:pulse2 1.6s ease-in-out infinite;filter:drop-shadow(0 0 12px var(--accent2))}
+@keyframes pulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.hint{margin:2px 0 0;color:var(--soft);font-style:italic;font-size:14px}
+.secretcard{max-height:0;opacity:0;overflow:hidden;padding:0 20px;margin-top:0;background:var(--card);border:2px solid var(--accent2);border-radius:20px;box-shadow:0 12px 32px var(--shadow);transition:max-height .9s ease,opacity .9s ease,padding .9s ease,margin .9s ease}
+.secretcard.open{max-height:320px;opacity:1;padding:24px 20px;margin-top:18px}
+.secretcard p{margin:0;font-size:clamp(18px,4.8vw,21px);line-height:1.6;color:var(--accent);font-weight:700}
+.secretcard .w{display:inline-block;opacity:0;transform:translateY(8px);margin-right:.28em;animation:wordin .6s ease forwards}
+@keyframes wordin{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){button.heart{animation:none}.secretcard .w{animation:none;opacity:1;transform:none}}
+.trophy{font-size:54px;display:inline-block;animation:bounce 2s ease-in-out infinite;filter:drop-shadow(0 6px 10px var(--shadow))}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-12px) rotate(-6deg)}60%{transform:translateY(0) rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.trophy{animation:none}.award{transition:none;opacity:1;transform:none}}
+.head .big{display:inline-block;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+body{background-size:220% 220%;animation:drift 18s ease-in-out infinite}
+@keyframes drift{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
+.paper p:nth-of-type(odd){transform:translate(-26px,10px)}
+.paper p:nth-of-type(even){transform:translate(26px,10px)}
+.paper p.show,.paper p.show:nth-of-type(odd),.paper p.show:nth-of-type(even){opacity:1;transform:none}
+.paper p.key.show{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 18px var(--accent2)}}
+.paper p.final.show{animation:float 3.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.env{animation:wiggle 2.6s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0) scale(1)}10%{transform:rotate(-8deg) scale(1.08)}20%{transform:rotate(8deg) scale(1.08)}30%{transform:rotate(-5deg) scale(1.05)}40%{transform:rotate(0) scale(1)}}
+button.open{animation:btnglow 2s ease-in-out infinite}
+@keyframes btnglow{0%,100%{box-shadow:0 10px 24px var(--shadow)}50%{box-shadow:0 10px 38px var(--accent2)}}
+#cover{transition:opacity .9s ease,visibility .9s,transform .9s ease}
+#cover.gone{transform:scale(1.25)}
+.burst{position:fixed;z-index:9;pointer-events:none;font-size:24px;margin:-12px 0 0 -12px;animation:burst 1.5s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){body,.head .big,button.open,.paper p.key.show,.paper p.final.show{animation:none}.burst{display:none}.paper p:nth-of-type(odd),.paper p:nth-of-type(even){transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .hearts{display:none}.env{animation:none}
+  .paper p{transition:none;opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<section id="cover">
+  <div class="env">💌</div>
+  <h1>Tejal, I wrote something for you</h1>
+  <p>Open it when you have a quiet minute ✨</p>
+  <button class="open" id="openBtn">Tap to open ❤️</button>
+</section>
+
+<main id="letter">
+  <article class="paper">
+    <div class="head">
+      <div class="big">✨❤️</div>
+      <h2>For Tejal, My Best Friend</h2>
+      <small>from my heart to yours</small>
+    </div>
+
+    <p class="lead">And just like that, our college journey is coming to an end. ✨❤️</p>
+
+    <p>Honestly, I never thought that among all the people I would meet in college, I would find someone who would become this important to me. Someone with whom I could share almost everything without thinking twice. Someone I could trust blindly, share my stupid thoughts, personal things, happiness, problems, secrets, and even the things I can't tell anyone else.</p>
+
+    <p>From all our random conversations, endless teasing, silly jokes, sharing problems, discussing everything, and laughing over the smallest things, we have created memories that I know I'll carry with me for a lifetime. ❤️</p>
+
+    <p>I don't know if I have ever told you properly, but you are genuinely one of the best people I have ever got in my life. You are one of those very few people in front of whom I never have to pretend to be someone else. I can be completely myself, say whatever comes to my mind, share whatever is going on in my life, and know that you will understand.</p>
+
+    <p>And of course, how can I forget our favourite nervous topper! 😂 The person who is always worried about exams, marks, results and everything, but somehow manages to surprise everyone every single time. I hope you never stop being that funny, genuine, cute, and slightly overthinking person you are. 😂❤️</p>
+
+    <p>But seriously, college may be ending, our daily meetings may stop, and we might not get the same opportunities to talk, laugh, and spend time together like we used to. Life will take us in different directions, we will get busy with our own careers and responsibilities, and things might not remain the same as they are today.</p>
+
+    <p>But I genuinely don't want distance, busy schedules, or changing circumstances to change what we have.</p>
+
+    <p>I don't want our friendship to become just another college memory or an occasional birthday wish. I want us to stay connected, keep sharing our lives, discuss our problems, celebrate each other's achievements, and continue annoying each other just like we always do. 😂🤝</p>
+
+    <p>Thank you for being someone I could trust with my thoughts, feelings, and secrets. Thank you for listening, understanding, supporting me, and simply being there. Having someone like you in my life is something I'll always be grateful for.</p>
+
+    <p>I don't know what the future holds for either of us, but one thing I genuinely hope is that no matter where life takes us, we never become strangers.</p>
+
+    <p>College gave me a lot of memories, but meeting you and having you as such an important part of my life will always be one of the best things about this journey.</p>
+
+    <p class="key">College is ending, but our friendship doesn't have to. ❤️</p>
+
+    <p>Take care of yourself, keep smiling, keep achieving everything you dream of, and please don't forget that you will always have someone who genuinely wishes the best for you.</p>
+
+    <p>And yes, even after college, your exam panic stories and my teasing are not going anywhere! 😂</p>
+
+    <p>Going to miss these days, these moments, and most importantly, having you around. ✨❤️</p>
+
+    <p class="final">Not a goodbye, just the end of one chapter and the beginning of many more memories together. 🤗💝</p>
+  </article>
+  <section class="awards">
+    <div class="award ahead">
+      <div class="trophy">🏆</div>
+      <h3>Nervous Topper Awards</h3>
+      <small>Presented to Tejal 😂 (judge: me, obviously)</small>
+    </div>
+    <div class="award"><span>🥇</span><div><b>Most Nervous Topper of the Year</b><i>Panics the most, scores the most. Every. Single. Time.</i></div></div>
+    <div class="award"><span>😰</span><div><b>"I Didn't Study Anything" Champion</b><i>Says this one night before the exam, then writes everything perfectly.</i></div></div>
+    <div class="award"><span>📝</span><div><b>"Paper Was So Tough!" Award</b><i>Said after every paper, followed by the highest marks.</i></div></div>
+    <div class="award"><span>🔄</span><div><b>Result Day Overthinker</b><i>Refreshes the result page more times than the university can handle.</i></div></div>
+    <div class="award"><span>🤯</span><div><b>Surprise Everyone Specialist</b><i>Acts shocked at her own result while everybody else just nods.</i></div></div>
+    <div class="award best"><span>👑</span><div><b>Bestest Friend Ever Award 💖</b><i>For listening, understanding, keeping every secret and being there every time. Only one winner, and it was never a competition. Tejal, this one is yours. 🤗</i></div></div>
+    <div class="award ahead"><small>Winner of all categories. No competition. 😌❤️</small></div>
+  </section>
+  <section class="secret">
+    <button class="heart" id="secretBtn" aria-label="Tap the hidden heart">💙</button>
+    <p class="hint" id="hint">psst, tap me 🤫</p>
+    <div class="secretcard" id="secretCard"><p>No matter how busy life gets, you can still text me or call me anytime 😁✨</p></div>
+  </section>
+  <footer>
+    Made with ❤️ just for you<br>
+    <button class="again" id="replay">Read again 💌</button>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var cover=document.getElementById('cover'),
+      paras=[].slice.call(document.querySelectorAll('.paper p, .award')),
+      box=document.getElementById('hearts'),
+      emojis=['💙','🩵','🤍','✨','💫'],emojisOld=['❤️','💗','💕','🤍','✨'];
+  try{
+    for(var i=0;i<16;i++){
+      var s=document.createElement('span');
+      s.textContent=emojis[i%emojis.length];
+      s.style.left=(Math.random()*96)+'%';
+      s.style.fontSize=(14+Math.random()*18)+'px';
+      s.style.animationDuration=(9+Math.random()*10)+'s';
+      s.style.animationDelay=(Math.random()*12)+'s';
+      box.appendChild(s);
+    }
+  }catch(e){}
+  try{
+    var bg=document.getElementById('bg');
+    for(var j=0;j<22;j++){
+      var sp=document.createElement('i');
+      sp.className='spark';
+      sp.style.left=(Math.random()*100)+'%';
+      sp.style.top=(Math.random()*100)+'%';
+      sp.style.animationDuration=(2.5+Math.random()*3.5)+'s';
+      sp.style.animationDelay=(Math.random()*5)+'s';
+      bg.appendChild(sp);
+    }
+    for(var q=0;q<10;q++){
+      var pt=document.createElement('span');
+      pt.className='petal';
+      pt.textContent='🫧';
+      pt.style.left=(Math.random()*100)+'%';
+      pt.style.fontSize=(14+Math.random()*10)+'px';
+      pt.style.setProperty('--sx',(Math.random()*120-60)+'px');
+      pt.style.animationDuration=(12+Math.random()*10)+'s';
+      pt.style.animationDelay=(Math.random()*14)+'s';
+      bg.appendChild(pt);
+    }
+  }catch(e){}
+  var io=null;
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}
+      });
+    },{threshold:.2});
+    paras.forEach(function(p){io.observe(p);});
+  }else{paras.forEach(function(p){p.classList.add('show');});}
+  function burst(x,y,n){
+    var set=['💙','🩵','💕','✨','🫧','💫'],setOld=['❤️','💖','💕','✨','🌸','💗'];
+    for(var k=0;k<n;k++){
+      var b=document.createElement('span');
+      b.className='burst';
+      b.textContent=set[k%set.length];
+      b.style.left=x+'px';b.style.top=y+'px';
+      var a=Math.random()*Math.PI*2,d=80+Math.random()*170;
+      b.style.setProperty('--dx',Math.cos(a)*d+'px');
+      b.style.setProperty('--dy',(Math.sin(a)*d-40)+'px');
+      b.style.setProperty('--r',(Math.random()*120-60)+'deg');
+      document.body.appendChild(b);
+      setTimeout((function(el){return function(){el.remove();};})(b),1600);
+    }
+  }
+  document.getElementById('openBtn').addEventListener('click',function(e){
+    document.body.classList.add('open');
+    burst(window.innerWidth/2,window.innerHeight/2,26);
+    cover.classList.add('gone');
+    window.scrollTo(0,0);
+  });
+  var sb=document.getElementById('secretBtn'),sc=document.getElementById('secretCard'),sh=document.getElementById('hint');
+  if(sb&&sc){
+    sb.addEventListener('click',function(){
+      var r=sb.getBoundingClientRect();
+      burst(r.left+r.width/2,r.top+r.height/2,sc.classList.contains('open')?12:26);
+      if(sc.classList.contains('open'))return;
+      var p=sc.querySelector('p'),words=p.textContent.trim().split(/\s+/);
+      p.textContent='';
+      words.forEach(function(w,i){
+        var s=document.createElement('span');
+        s.className='w';s.textContent=w;
+        s.style.animationDelay=(0.5+i*0.22)+'s';
+        p.appendChild(s);
+      });
+      sc.classList.add('open');
+      if(sh)sh.style.visibility='hidden';
+      setTimeout(function(){sc.scrollIntoView({behavior:'smooth',block:'center'});},350);
+    });
+  }
+  var fin=document.querySelector('.paper p.final');
+  if(fin&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){
+          var r=en.target.getBoundingClientRect();
+          burst(window.innerWidth/2,r.top+r.height/2,22);
+        }
+      });
+    },{threshold:.9}).observe(fin);
+  }
+  document.getElementById('replay').addEventListener('click',function(){
+    paras.forEach(function(p){p.classList.remove('show');if(io)io.observe(p);});
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
