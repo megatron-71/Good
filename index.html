@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -41,8 +42,8 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px);}
 *{box-sizing:border-box}
 body{
-  margin:0; min-height:100vh; color:var(--ink);
-  background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3,var(--bg2))) fixed;
+  margin:0; min-height:100vh; min-height:100dvh; color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3,var(--bg2)));
   font-family:"Lora",Georgia,"Times New Roman",serif; line-height:1.8;
   overflow-x:hidden;
 }
@@ -85,9 +86,9 @@ body.open .progress-track{opacity:1}
 #cover.gone{opacity:0;visibility:hidden;transform:scale(1.16);pointer-events:none}
 .env-stage{
   position:relative;width:min(288px,78vw);height:192px;margin:8px auto 14px;
-  perspective:1000px;cursor:pointer;outline:none;
+  -webkit-perspective:1000px;perspective:1000px;cursor:pointer;outline:none;
   animation:envfloat 3.2s ease-in-out infinite;
-  filter:drop-shadow(0 18px 28px var(--shadow));
+  -webkit-tap-highlight-color:transparent;
 }
 .env-stage:focus-visible{outline:2px solid var(--accent);outline-offset:10px;border-radius:16px}
 @keyframes envfloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(-1deg)}}
@@ -96,6 +97,7 @@ body.open .progress-track{opacity:1}
   position:absolute;inset:0;border-radius:14px;
   background:linear-gradient(170deg,var(--env-inner),var(--env-body));
   border:1px solid var(--env-edge);
+  box-shadow:0 18px 34px var(--shadow);
   overflow:hidden;
 }
 .env-card{
@@ -104,7 +106,7 @@ body.open .progress-track{opacity:1}
   background:var(--card);border:1px solid var(--line);
   box-shadow:0 4px 14px var(--shadow);
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;
-  z-index:2;transform:translateY(6px);
+  z-index:2;transform:translate3d(0,6px,0);will-change:transform;
   transition:transform .8s cubic-bezier(.22,1,.36,1);
 }
 .env-card-title{
@@ -120,8 +122,9 @@ body.open .progress-track{opacity:1}
 .env-front svg,.env-flap svg{width:100%;height:100%;display:block}
 .env-flap{
   position:absolute;top:0;left:0;right:0;height:114px;z-index:4;
-  transform-origin:50% 0%;transform-style:preserve-3d;
-  transition:transform .7s cubic-bezier(.4,0,.2,1),z-index 0s linear .3s;
+  -webkit-transform-origin:50% 0%;transform-origin:50% 0%;
+  will-change:transform;
+  transition:transform .7s cubic-bezier(.4,0,.2,1);
   pointer-events:none;
 }
 .wax-seal{
@@ -142,8 +145,9 @@ body.open .progress-track{opacity:1}
 .wax-seal small{position:absolute;bottom:7px;font-size:9px;font-style:normal;opacity:.9}
 @keyframes sealpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 #cover.opening .wax-seal{animation:none;transform:scale(1.22) translateY(-10px);opacity:0}
-#cover.opening .env-flap{transform:rotateX(178deg);z-index:1}
-#cover.opening .env-card{transform:translateY(-64px);transition-delay:.18s}
+#cover.opening .env-flap{transform:rotateX(178deg)}
+#cover.opening.flap-back .env-flap{z-index:1}
+#cover.opening .env-card{transform:translate3d(0,-64px,0);transition-delay:.18s}
 #cover h1{font-size:clamp(26px,7vw,40px);margin:14px 0 6px;font-weight:700}
 #cover p{margin:0 0 26px;color:var(--soft);font-style:italic}
 button.open{
@@ -278,25 +282,179 @@ button.again{font:inherit;background:none;border:1px solid var(--line);color:var
 @keyframes blobmove{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,40px) scale(1.15)}66%{transform:translate(-40px,70px) scale(.95)}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .blob{opacity:.22}}
 :root[data-theme="dark"] .blob{opacity:.22}
-.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px 3px var(--accent2);opacity:0;animation:twinkle ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
-.petal{position:absolute;top:-30px;opacity:0;animation:fall linear infinite}
-@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.8}100%{transform:translate(var(--sx),108vh) rotate(360deg);opacity:0}}
+.spark{
+  position:absolute;width:7px;height:7px;border-radius:50%;
+  background:#ffffff;
+  box-shadow:0 0 8px 2px var(--accent2),0 0 14px 4px var(--accent);
+  opacity:.18;will-change:transform,opacity;
+  animation:twinkle ease-in-out infinite;
+}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.55)}50%{opacity:1;transform:scale(1.25)}}
+.petal{position:absolute;top:-30px;opacity:0;will-change:transform,opacity;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%{opacity:.8}100%{transform:translate3d(var(--sx),108vh,0) rotate(360deg);opacity:0}}
 #cover{background:transparent}
 main{opacity:0;transition:opacity 1s ease .3s}
 body.open main{opacity:1}
-@media (prefers-reduced-motion:reduce){.blob{animation:none}.spark,.petal{display:none}}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}.spark{animation:none;opacity:.65;transform:scale(1)}.petal{display:none}}
 .awards{margin-top:28px;display:flex;flex-direction:column;gap:14px}
-.award{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 10px 28px var(--shadow);opacity:0;transform:translateY(22px) scale(.97);transition:opacity .8s ease,transform .8s ease}
+.award{
+  position:relative;display:flex;align-items:center;gap:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:16px 18px;box-shadow:0 10px 28px var(--shadow);
+  opacity:0;transform:translateY(22px) scale(.97);transition:opacity .8s ease,transform .8s ease,border-color .25s ease,box-shadow .25s ease;
+}
 .award.show{opacity:1;transform:none}
 .award>span{font-size:34px;flex:none}
 .award b{display:block;font-size:clamp(16px,4.3vw,18px);color:var(--accent)}
 .award i{display:block;font-size:clamp(14px,3.8vw,15px);color:var(--soft);margin-top:2px}
+.award.claimable{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.award.claimable:hover{border-color:var(--accent);box-shadow:0 12px 30px var(--shadow)}
+.award.claimable:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.award-body{flex:1;min-width:0}
+.claim-hint{
+  display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;
+  font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;
+  color:var(--accent);border:1px dashed var(--line);background:var(--paper-tint);
+  transition:opacity .25s ease;
+}
+.award.claimed{border-color:var(--accent2);background:linear-gradient(135deg,var(--card),var(--paper-tint))}
+.award.claimed .claim-hint{display:none}
+.claim-stamp{
+  display:none;margin-top:9px;width:fit-content;
+  padding:4px 11px;border-radius:8px;
+  border:2px solid var(--wax1);color:var(--wax2);
+  background:rgba(230,100,122,.08);
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  transform:rotate(-3deg);
+}
+:root[data-theme="dark"] .claim-stamp{color:#ff9cae;border-color:#ff8fa3;background:rgba(255,143,163,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .claim-stamp{color:#ff9cae;border-color:#ff8fa3;background:rgba(255,143,163,.12)}}
+.award.claimed .claim-stamp{display:inline-block;animation:stampIn .42s cubic-bezier(.22,1.4,.36,1) both}
+@keyframes stampIn{0%{opacity:0;transform:scale(2.1) rotate(-14deg)}70%{opacity:1;transform:scale(.92) rotate(-2deg)}100%{opacity:1;transform:scale(1) rotate(-3deg)}}
+.claim-counter{
+  display:inline-block;margin-top:8px;padding:4px 13px;border-radius:999px;
+  font-size:12px;font-weight:700;letter-spacing:.05em;
+  background:var(--paper-tint);border:1px solid var(--line);color:var(--accent);
+}
+.claim-counter.all-done{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:0 6px 16px var(--shadow)}
 .award.ahead{flex-direction:column;text-align:center;background:linear-gradient(135deg,var(--card),var(--bg2));gap:4px}
 .award.ahead h3{margin:0;font-size:clamp(22px,6vw,28px);color:var(--accent)}
 .award.ahead small{color:var(--soft);font-style:italic;font-size:15px}
-.award.best{border:2px solid var(--accent2);background:linear-gradient(135deg,var(--card),var(--bg2),var(--card));background-size:200% 200%;animation:shine 4s ease-in-out infinite}
+.award.best{flex-wrap:wrap;border:2px solid var(--accent2);background:linear-gradient(135deg,var(--card),var(--bg2),var(--card));background-size:200% 200%;animation:shine 4s ease-in-out infinite}
 .award.best>span{font-size:44px;animation:bounce 2.4s ease-in-out infinite}
+.best-actions{
+  width:100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;
+  border-top:1px dashed var(--line);
+}
+.pill-btn{
+  font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+  padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--accent);
+  transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.pill-btn.primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border-color:transparent;box-shadow:0 6px 16px var(--shadow);
+}
+.pill-btn:active{transform:scale(.96)}
+/* Panic Meter Widget */
+.panic-widget{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:18px;box-shadow:0 10px 28px var(--shadow);
+  opacity:0;transform:translateY(22px) scale(.97);transition:opacity .8s ease,transform .8s ease;
+}
+.panic-widget.show{opacity:1;transform:none}
+.panic-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.panic-title{font-weight:700;font-size:15px;color:var(--accent)}
+.panic-pct{
+  font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;
+  background:var(--paper-tint);border:1px solid var(--line);color:var(--accent);
+}
+.panic-track{
+  height:12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);
+  overflow:hidden;margin-bottom:12px;
+}
+.panic-fill{
+  height:100%;width:12%;border-radius:999px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transition:width .55s cubic-bezier(.22,1,.36,1),background .45s ease;
+}
+.panic-msg{
+  font-size:14.5px;color:var(--ink);font-style:italic;
+  padding:10px 12px;border-radius:12px;background:var(--paper-tint);
+  border:1px dashed var(--line);margin-bottom:12px;min-height:44px;
+  display:flex;align-items:center;
+}
+.panic-btn{
+  width:100%;font:inherit;font-size:14px;font-weight:700;color:#fff;border:0;cursor:pointer;
+  padding:11px 16px;border-radius:999px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 8px 20px var(--shadow);-webkit-tap-highlight-color:transparent;
+  transition:transform .2s ease;
+}
+.panic-btn:active{transform:scale(.98)}
+/* Official Printable Certificate */
+.certificate-wrap{
+  max-height:0;opacity:0;overflow:hidden;margin-top:0;
+  transition:max-height .8s ease,opacity .6s ease,margin-top .6s ease;
+}
+.certificate-wrap.open{max-height:920px;opacity:1;margin-top:18px}
+.certificate{
+  position:relative;overflow:hidden;text-align:center;
+  background:linear-gradient(175deg,var(--paper-bg),var(--paper-bg2));
+  border:2px solid var(--accent2);border-radius:20px;
+  padding:32px 24px 28px;box-shadow:0 18px 44px var(--shadow);
+}
+.certificate::after{
+  content:"";position:absolute;inset:10px;border:1px solid var(--line);
+  border-radius:14px;pointer-events:none;
+}
+.certificate>*{position:relative;z-index:1}
+.cert-kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.cert-crown{font-size:44px;line-height:1.1}
+.cert-title{
+  margin:6px 0 4px;font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(24px,6vw,32px);font-weight:700;color:var(--accent);
+}
+.cert-sub{font-size:14px;color:var(--soft);font-style:italic;margin-bottom:14px}
+.cert-name{
+  font-family:"Caveat","Cormorant Garamond",Georgia,serif;
+  font-size:clamp(38px,9vw,48px);font-weight:700;color:var(--accent);
+  line-height:1.1;margin:4px 0 10px;
+}
+.cert-rule{width:160px;height:1px;background:var(--line);margin:0 auto 14px}
+.cert-citation{
+  max-width:490px;margin:0 auto 20px;font-size:15px;color:var(--ink);line-height:1.7;
+}
+.cert-footer{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:14px;
+  flex-wrap:wrap;padding-top:14px;border-top:1px dashed var(--line);text-align:left;
+}
+.cert-sig{font-family:"Caveat",cursive;font-size:26px;color:var(--accent);font-weight:700;line-height:1.1}
+.cert-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.cert-seal{
+  width:72px;height:72px;border-radius:50%;display:grid;place-items:center;
+  border:2px dashed var(--accent);color:var(--accent);font-size:10px;
+  font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;
+  transform:rotate(-8deg);background:var(--paper-tint);
+}
+.cert-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff !important;color:#223440 !important;animation:none !important}
+  .bg,.hearts,.progress-track,.theme-toggle,#cover,.paper,.awards,.secret,footer,.cert-actions{display:none !important}
+  main{opacity:1 !important;max-width:none !important;padding:0 !important;margin:0 !important}
+  .certificate-wrap{max-height:none !important;opacity:1 !important;margin:0 !important;overflow:visible !important}
+  .certificate{
+    background:#fffdf9 !important;color:#223440 !important;
+    border:3px double #1e9ac9 !important;box-shadow:none !important;
+    padding:42px 34px !important;page-break-inside:avoid;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .certificate::after{border-color:#9cd4e8 !important}
+  .cert-title,.cert-name,.cert-sig,.cert-seal{color:#147aa3 !important}
+}
 @keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @media (prefers-reduced-motion:reduce){.award.best,.award.best>span{animation:none}}
 .secret{margin-top:36px;text-align:center}
@@ -329,111 +487,156 @@ button.open{animation:btnglow 2s ease-in-out infinite}
 @keyframes burst{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(var(--r));opacity:0}}
 @media (prefers-reduced-motion:reduce){
   body,.head .big,button.open,.paper p.key.show,.paper p.final.show,.env-stage,.wax-seal{animation:none}
-  .burst,.hearts{display:none}
   .paper p:nth-of-type(odd),.paper p:nth-of-type(even){transform:none}
-  .paper p,.env-flap,.env-card,.wax-seal,#cover,.progress-bar,.signoff,.sig-swash path{transition:none}
-  .paper p,.signoff{opacity:1;transform:none}
+  .paper p,.progress-bar,.signoff,.sig-swash path,.panic-fill,.certificate-wrap{transition:none}
+  .paper p,.signoff,.panic-widget{opacity:1;transform:none}
   .sig-swash path{stroke-dashoffset:0}
+  .award.claimed .claim-stamp{animation:none}
 }
 </style>
 </head>
+
 <body>
-<div class="bg" id="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
-<div class="hearts" id="hearts" aria-hidden="true"></div>
+  <div class="bg" id="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
 
-<div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
-<button class="theme-toggle" id="themeBtn" type="button" aria-label="Switch color theme" title="Switch color theme">🌙</button>
-
-<section id="cover">
-  <div class="env-stage" id="envelopeBtn" role="button" tabindex="0" aria-label="Open envelope">
-    <div class="env-back"></div>
-    <div class="env-card">
-      <div class="env-card-title">For Tejal ✨</div>
-      <div class="env-card-lines"></div>
-    </div>
-    <div class="env-front">
-      <svg viewBox="0 0 288 192" preserveAspectRatio="none" aria-hidden="true">
-        <polygon points="0,0 144,104 0,192" fill="var(--env-body)" stroke="var(--env-edge)" stroke-width="1"/>
-        <polygon points="288,0 144,104 288,192" fill="var(--env-body)" stroke="var(--env-edge)" stroke-width="1"/>
-        <polygon points="0,192 144,92 288,192" fill="var(--env-flap)" stroke="var(--env-edge)" stroke-width="1.2"/>
-      </svg>
-    </div>
-    <div class="env-flap">
-      <svg viewBox="0 0 288 114" preserveAspectRatio="none" aria-hidden="true">
-        <polygon points="0,0 288,0 144,110" fill="var(--env-flap)" stroke="var(--env-edge)" stroke-width="1.3"/>
-      </svg>
-    </div>
-    <div class="wax-seal" aria-hidden="true">T<small>♥</small></div>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
   </div>
-  <h1>Tejal, I wrote something for you</h1>
-  <p>Open it when you have a quiet minute ✨</p>
-  <button class="open" id="openBtn">Tap to open ❤️</button>
-</section>
+  <button class="theme-toggle" id="themeBtn" type="button" aria-label="Switch color theme"
+    title="Switch color theme">🌙</button>
 
-<main id="letter">
-  <article class="paper">
-    <svg class="corner tl" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22 V6 Q2 2 6 2 H22 M6 14 V6 H14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-    <svg class="corner tr" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22 V6 Q2 2 6 2 H22 M6 14 V6 H14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-    <svg class="corner bl" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22 V6 Q2 2 6 2 H22 M6 14 V6 H14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-    <svg class="corner br" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22 V6 Q2 2 6 2 H22 M6 14 V6 H14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-    <div class="stationery-meta">
-      <span>Keepsake Letter • No. 01</span>
-      <span>For Tejal</span>
-    </div>
-    <div class="head">
-      <div class="big">✨❤️</div>
-      <h2>For Tejal, My Best Friend</h2>
-      <small>from my heart to yours</small>
-      <svg class="head-divider" viewBox="0 0 130 14" aria-hidden="true">
-        <path d="M4 7 H52 M78 7 H126" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M65 2 C67 5,70 6,72 7 C70 8,67 9,65 12 C63 9,60 8,58 7 C60 6,63 5,65 2 Z" fill="currentColor"/>
-      </svg>
-    </div>
-
-    <p class="lead">And just like that, our college journey is coming to an end. ✨❤️</p>
-
-    <p>Honestly, I never thought that among all the people I would meet in college, I would find someone who would become this important to me. Someone with whom I could share almost everything without thinking twice. Someone I could trust blindly, share my stupid thoughts, personal things, happiness, problems, secrets, and even the things I can't tell anyone else.</p>
-
-    <p>From all our random conversations, endless teasing, silly jokes, sharing problems, discussing everything, and laughing over the smallest things, we have created memories that I know I'll carry with me for a lifetime. ❤️</p>
-
-    <p>I don't know if I have ever told you properly, but you are genuinely one of the best people I have ever got in my life. You are one of those very few people in front of whom I never have to pretend to be someone else. I can be completely myself, say whatever comes to my mind, share whatever is going on in my life, and know that you will understand.</p>
-
-    <p>And of course, how can I forget our favourite nervous topper! 😂 The person who is always worried about exams, marks, results and everything, but somehow manages to surprise everyone every single time. I hope you never stop being that funny, genuine, cute, and slightly overthinking person you are. 😂❤️</p>
-
-    <p>But seriously, college may be ending, our daily meetings may stop, and we might not get the same opportunities to talk, laugh, and spend time together like we used to. Life will take us in different directions, we will get busy with our own careers and responsibilities, and things might not remain the same as they are today.</p>
-
-    <p>But I genuinely don't want distance, busy schedules, or changing circumstances to change what we have.</p>
-
-    <p>I don't want our friendship to become just another college memory or an occasional birthday wish. I want us to stay connected, keep sharing our lives, discuss our problems, celebrate each other's achievements, and continue annoying each other just like we always do. 😂🤝</p>
-
-    <p>Thank you for being someone I could trust with my thoughts, feelings, and secrets. Thank you for listening, understanding, supporting me, and simply being there. Having someone like you in my life is something I'll always be grateful for.</p>
-
-    <p>I don't know what the future holds for either of us, but one thing I genuinely hope is that no matter where life takes us, we never become strangers.</p>
-
-    <p>College gave me a lot of memories, but meeting you and having you as such an important part of my life will always be one of the best things about this journey.</p>
-
-    <p class="key">College is ending, but our friendship doesn't have to. ❤️</p>
-
-    <p>Take care of yourself, keep smiling, keep achieving everything you dream of, and please don't forget that you will always have someone who genuinely wishes the best for you.</p>
-
-    <p>And yes, even after college, your exam panic stories and my teasing are not going anywhere! 😂</p>
-
-    <p>Going to miss these days, these moments, and most importantly, having you around. ✨❤️</p>
-
-    <p class="final">Not a goodbye, just the end of one chapter and the beginning of many more memories together. 🤗💝</p>
-    <div class="signoff">
-      <div class="postmark" aria-hidden="true">
-        <span>Best Friends</span>
-        <strong>FOREVER</strong>
-        <span>College Chapter</span>
+  <section id="cover">
+    <div class="env-stage" id="envelopeBtn" role="button" tabindex="0" aria-label="Open envelope">
+      <div class="env-back"></div>
+      <div class="env-card">
+        <div class="env-card-title">For Tejal ✨</div>
+        <div class="env-card-lines"></div>
       </div>
-      <div class="signoff-right">
-        <div class="signoff-note">Always cheering for you,</div>
-        <div class="signature">Your Best Friend ❤️</div>
-        <svg class="sig-swash" viewBox="0 0 190 18" aria-hidden="true">
-          <path d="M8 12 C48 4, 118 4, 178 10 C150 13, 122 14, 102 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <div class="env-front">
+        <svg viewBox="0 0 288 192" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,0 144,104 0,192" fill="var(--env-body)" stroke="var(--env-edge)" stroke-width="1" />
+          <polygon points="288,0 144,104 288,192" fill="var(--env-body)" stroke="var(--env-edge)" stroke-width="1" />
+          <polygon points="0,192 144,92 288,192" fill="var(--env-flap)" stroke="var(--env-edge)" stroke-width="1.2" />
         </svg>
-        <div class="stamp">College Chapter • Keepsake Edition</div>
+      </div>
+      <div class="env-flap">
+        <svg viewBox="0 0 288 114" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,0 288,0 144,110" fill="var(--env-flap)" stroke="var(--env-edge)" stroke-width="1.3" />
+        </svg>
+      </div>
+      <div class="wax-seal" aria-hidden="true">T<small>♥</small></div>
+    </div>
+    <h1>Tejal, I wrote something for you</h1>
+    <p>Open it when you have a quiet minute ✨</p>
+    <button class="open" id="openBtn">Tap to open ❤️</button>
+  </section>
+
+  <main id="letter">
+    <article class="paper">
+      <svg class="corner tl" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M2 22 V6 Q2 2 6 2 H22 M6 14 V6 H14" fill="none" stroke="currentColor" stroke-width="1.3"
+          stroke-linecap="round" />
+      </svg>
+      <svg class="corner tr" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M2 22 V6 Q2 2 6 2 H22 M6 14 V6 H14" fill="none" stroke="currentColor" stroke-width="1.3"
+          stroke-linecap="round" />
+      </svg>
+      <svg class="corner bl" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M2 22 V6 Q2 2 6 2 H22 M6 14 V6 H14" fill="none" stroke="currentColor" stroke-width="1.3"
+          stroke-linecap="round" />
+      </svg>
+      <svg class="corner br" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M2 22 V6 Q2 2 6 2 H22 M6 14 V6 H14" fill="none" stroke="currentColor" stroke-width="1.3"
+          stroke-linecap="round" />
+      </svg>
+      <div class="stationery-meta">
+        <span>Keepsake Letter • No. 01</span>
+        <span>For Tejal</span>
+      </div>
+      <div class="head">
+        <div class="big">✨❤️</div>
+        <h2>For Tejal, My Best Friend</h2>
+        <small>from my heart to yours</small>
+        <svg class="head-divider" viewBox="0 0 130 14" aria-hidden="true">
+          <path d="M4 7 H52 M78 7 H126" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M65 2 C67 5,70 6,72 7 C70 8,67 9,65 12 C63 9,60 8,58 7 C60 6,63 5,65 2 Z" fill="currentColor" />
+        </svg>
+      </div>
+
+      <p class="lead">And just like that, our college journey is coming to an end. ✨❤️</p>
+
+      <p>Honestly, I never thought that among all the people I would meet in college, I would find someone who would
+        become this important to me. Someone with whom I could share almost everything without thinking twice. Someone I
+        could trust blindly, share my stupid thoughts, personal things, happiness, problems, secrets, and even the
+        things I can't tell anyone else.</p>
+
+      <p>From all our random conversations, endless teasing, silly jokes, sharing problems, discussing everything, and
+        laughing over the smallest things, we have created memories that I know I'll carry with me for a lifetime. ❤️
+      </p>
+
+      <p>I don't know if I have ever told you properly, but you are genuinely one of the best people I have ever got in
+        my life. You are one of those very few people in front of whom I never have to pretend to be someone else. I can
+        be completely myself, say whatever comes to my mind, share whatever is going on in my life, and know that you
+        will understand.</p>
+
+      <p>And of course, how can I forget our favourite nervous topper! 😂 The person who is always worried about exams,
+        marks, results and everything, but somehow manages to surprise everyone every single time. I hope you never stop
+        being that funny, genuine, cute, and slightly overthinking person you are. 😂❤️</p>
+
+      <p>But seriously, college may be ending, our daily meetings may stop, and we might not get the same opportunities
+        to talk, laugh, and spend time together like we used to. Life will take us in different directions, we will get
+        busy with our own careers and responsibilities, and things might not remain the same as they are today.</p>
+
+      <p>But I genuinely don't want distance, busy schedules, or changing circumstances to change what we have.</p>
+
+      <p>I don't want our friendship to become just another college memory or an occasional birthday wish. I want us to
+        stay connected, keep sharing our lives, discuss our problems, celebrate each other's achievements, and continue
+        annoying each other just like we always do. 😂🤝</p>
+
+      <p>Thank you for being someone I could trust with my thoughts, feelings, and secrets. Thank you for listening,
+        understanding, supporting me, and simply being there. Having someone like you in my life is something I'll
+        always be grateful for.</p>
+
+      <p>I don't know what the future holds for either of us, but one thing I genuinely hope is that no matter where
+        life takes us, we never become strangers.</p>
+
+      <p>College gave me a lot of memories, but meeting you and having you as such an important part of my life will
+        always be one of the best things about this journey.</p>
+
+      <p class="key">College is ending, but our friendship doesn't have to. ❤️</p>
+
+      <p>Take care of yourself, keep smiling, keep achieving everything you dream of, and please don't forget that you
+        will always have someone who genuinely wishes the best for you.</p>
+
+      <p>And yes, even after college, your exam panic stories and my teasing are not going anywhere! 😂</p>
+
+      <p>Going to miss these days, these moments, and most importantly, having you around. ✨❤️</p>
+
+      <p class="final">Not a goodbye, just the end of one chapter and the beginning of many more memories together. 🤗💝
+      </p>
+      <div class="signoff">
+        <div class="postmark" aria-hidden="true">
+          <span>Best Friends</span>
+          <strong>FOREVER</strong>
+          <span>College Chapter</span>
+        </div>
+        <div class="signoff-right">
+          <div class="signoff-note">Always cheering for you,</div>
+          <div class="signature">Your Best Friend ❤️</div>
+          <svg class="sig-swash" viewBox="0 0 190 18" aria-hidden="true">
+            <path d="M8 12 C48 4, 118 4, 178 10 C150 13, 122 14, 102 15" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <div class="stamp">College Chapter • Keepsake Edition</div>
+        </div>
+      </div>
+    </article>
+    <section class="awards">
+      <div class="award ahead">
+        <div class="trophy">🏆</div>
+        <h3>Nervous Topper Awards</h3>
+        <small>Presented to Tejal 😂 (judge: me, obviously)</small>
       </div>
     </div>
   </article>
@@ -442,14 +645,104 @@ button.open{animation:btnglow 2s ease-in-out infinite}
       <div class="trophy">🏆</div>
       <h3>Nervous Topper Awards</h3>
       <small>Presented to Tejal 😂 (judge: me, obviously)</small>
+      <div class="claim-counter" id="claimCounter">Tap each award to claim (0/6)</div>
     </div>
-    <div class="award"><span>🥇</span><div><b>Most Nervous Topper of the Year</b><i>Panics the most, scores the most. Every. Single. Time.</i></div></div>
-    <div class="award"><span>😰</span><div><b>"I Didn't Study Anything" Champion</b><i>Says this one night before the exam, then writes everything perfectly.</i></div></div>
-    <div class="award"><span>📝</span><div><b>"Paper Was So Tough!" Award</b><i>Said after every paper, followed by the highest marks.</i></div></div>
-    <div class="award"><span>🔄</span><div><b>Result Day Overthinker</b><i>Refreshes the result page more times than the university can handle.</i></div></div>
-    <div class="award"><span>🤯</span><div><b>Surprise Everyone Specialist</b><i>Acts shocked at her own result while everybody else just nods.</i></div></div>
-    <div class="award best"><span>👑</span><div><b>Bestest Friend Ever Award 💖</b><i>For listening, understanding, keeping every secret and being there every time. Only one winner, and it was never a competition. Tejal, this one is yours. 🤗</i></div></div>
-    <div class="award ahead"><small>Winner of all categories. No competition. 😌❤️</small></div>
+
+    <div class="panic-widget" id="panicWidget">
+      <div class="panic-top">
+        <span class="panic-title">📊 Pre-Exam Panic Meter</span>
+        <span class="panic-pct" id="panicPct">0%</span>
+      </div>
+      <div class="panic-track" aria-hidden="true"><div class="panic-fill" id="panicFill"></div></div>
+      <div class="panic-msg" id="panicMsg">0%: Impossible. Check again, an exam must be over 😂</div>
+      <button class="panic-btn" id="panicBtn" type="button">How stressed is Tejal right now? 😰</button>
+    </div>
+
+    <div class="award claimable" data-stamp="100% ACCURATE 😂" role="button" tabindex="0" aria-pressed="false">
+      <span>🥇</span>
+      <div class="award-body">
+        <b>Most Nervous Topper of the Year</b>
+        <i>Panics the most, scores the most. Every. Single. Time.</i>
+        <span class="claim-hint">Tap to claim</span>
+        <span class="claim-stamp"></span>
+      </div>
+    </div>
+    <div class="award claimable" data-stamp="CAUGHT RED-HANDED 🤭" role="button" tabindex="0" aria-pressed="false">
+      <span>😰</span>
+      <div class="award-body">
+        <b>"I Didn't Study Anything" Champion</b>
+        <i>Says this one night before the exam, then writes everything perfectly.</i>
+        <span class="claim-hint">Tap to claim</span>
+        <span class="claim-stamp"></span>
+      </div>
+    </div>
+    <div class="award claimable" data-stamp="TOPPED AGAIN 🏆" role="button" tabindex="0" aria-pressed="false">
+      <span>📝</span>
+      <div class="award-body">
+        <b>"Paper Was So Tough!" Award</b>
+        <i>Said after every paper, followed by the highest marks.</i>
+        <span class="claim-hint">Tap to claim</span>
+        <span class="claim-stamp"></span>
+      </div>
+    </div>
+    <div class="award claimable" data-stamp="ACCEPTED 😂" role="button" tabindex="0" aria-pressed="false">
+      <span>🔄</span>
+      <div class="award-body">
+        <b>Result Day Overthinker</b>
+        <i>Refreshes the result page more times than the university can handle.</i>
+        <span class="claim-hint">Tap to claim</span>
+        <span class="claim-stamp"></span>
+      </div>
+    </div>
+    <div class="award claimable" data-stamp="GUILTY AS CHARGED ✨" role="button" tabindex="0" aria-pressed="false">
+      <span>🤯</span>
+      <div class="award-body">
+        <b>Surprise Everyone Specialist</b>
+        <i>Acts shocked at her own result while everybody else just nods.</i>
+        <span class="claim-hint">Tap to claim</span>
+        <span class="claim-stamp"></span>
+      </div>
+    </div>
+    <div class="award best claimable" data-stamp="FOREVER YOURS 💖" role="button" tabindex="0" aria-pressed="false">
+      <span>👑</span>
+      <div class="award-body">
+        <b>Bestest Friend Ever Award 💖</b>
+        <i>For listening, understanding, keeping every secret and being there every time. Only one winner, and it was never a competition. Tejal, this one is yours. 🤗</i>
+        <span class="claim-hint">Tap to claim</span>
+        <span class="claim-stamp"></span>
+      </div>
+      <div class="best-actions">
+        <button class="pill-btn primary" id="toggleCertBtn" type="button">📜 Official Certificate</button>
+        <button class="pill-btn" id="printCertBtn" type="button">🖨️ Print / Save PDF</button>
+        <button class="pill-btn" id="shareCertBtn" type="button">💌 Share</button>
+      </div>
+    </div>
+    <div class="award ahead" id="awardsSummary"><small>Winner of all categories. No competition. 😌❤️</small></div>
+  </section>
+
+  <section class="certificate-wrap" id="certWrap" aria-label="Official Certificate">
+    <div class="certificate">
+      <div class="cert-kicker">Official Keepsake Certificate</div>
+      <div class="cert-crown">👑</div>
+      <h3 class="cert-title">Bestest Friend Ever Award</h3>
+      <div class="cert-sub">Proudly Presented To</div>
+      <div class="cert-name">Tejal</div>
+      <div class="cert-rule"></div>
+      <p class="cert-citation">
+        For listening, understanding, keeping every secret, surviving every exam panic together, and simply being one of the best people in my life. Only one winner, and it was never a competition.
+      </p>
+      <div class="cert-footer">
+        <div>
+          <div class="cert-sig">Your Best Friend ❤️</div>
+          <div class="cert-label">Certified By • College Bestie</div>
+        </div>
+        <div class="cert-seal">Official<br>Keepsake<br>★ 100% ★</div>
+      </div>
+      <div class="cert-actions">
+        <button class="pill-btn primary" id="printInsideCertBtn" type="button">🖨️ Print / Export PDF</button>
+        <button class="pill-btn" id="closeCertBtn" type="button">Hide Certificate</button>
+      </div>
+    </div>
   </section>
   <section class="secret">
     <button class="heart" id="secretBtn" aria-label="Tap the hidden heart">💙</button>
@@ -465,7 +758,7 @@ button.open{animation:btnglow 2s ease-in-out infinite}
 <script>
 (function(){
   var cover=document.getElementById('cover'),
-      paras=[].slice.call(document.querySelectorAll('.paper p, .signoff, .award')),
+      paras=[].slice.call(document.querySelectorAll('.paper p, .signoff, .panic-widget, .award')),
       box=document.getElementById('hearts'),
       emojis=['💙','🩵','🤍','✨','💫'],
       themeBtn=document.getElementById('themeBtn'),
@@ -564,26 +857,19 @@ button.open{animation:btnglow 2s ease-in-out infinite}
   function openLetter(){
     if(isOpening)return;
     isOpening=true;
-    var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var seal=cover.querySelector('.wax-seal');
     var sr=seal?seal.getBoundingClientRect():{left:window.innerWidth/2,top:window.innerHeight/2,width:0,height:0};
-    if(reduced){
-      document.body.classList.add('open');
-      cover.classList.add('gone');
-      window.scrollTo(0,0);
-      updateProgress();
-      return;
-    }
     cover.classList.add('opening');
     setTimeout(function(){
+      cover.classList.add('flap-back');
       burst(sr.left+sr.width/2,sr.top+sr.height/2,28);
-    },220);
+    },260);
     setTimeout(function(){
       document.body.classList.add('open');
       cover.classList.add('gone');
       window.scrollTo(0,0);
       updateProgress();
-    },920);
+    },940);
   }
   document.getElementById('openBtn').addEventListener('click',openLetter);
   var envBtn=document.getElementById('envelopeBtn');
@@ -591,6 +877,138 @@ button.open{animation:btnglow 2s ease-in-out infinite}
     envBtn.addEventListener('click',openLetter);
     envBtn.addEventListener('keydown',function(e){
       if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}
+    });
+  }
+  /* Tap-to-Claim Nervous Topper Awards */
+  var claimable=[].slice.call(document.querySelectorAll('.award.claimable')),
+      counterEl=document.getElementById('claimCounter'),
+      summaryEl=document.getElementById('awardsSummary'),
+      allCelebrated=false;
+  function updateClaimCounter(){
+    var done=claimable.filter(function(el){return el.classList.contains('claimed');}).length;
+    var total=claimable.length;
+    if(counterEl){
+      if(done>=total){
+        counterEl.textContent='All '+total+' Claimed! Undisputed Champion 👑🎉';
+        counterEl.classList.add('all-done');
+      }else{
+        counterEl.textContent='Claimed '+done+' of '+total+' awards — tap to accept!';
+        counterEl.classList.remove('all-done');
+      }
+    }
+    if(done>=total&&!allCelebrated){
+      allCelebrated=true;
+      if(summaryEl)summaryEl.innerHTML='<small>All 6 awards officially claimed! Still undefeated. 👑🎉❤️</small>';
+      var cx=window.innerWidth/2,cy=window.innerHeight/2;
+      burst(cx,cy,26);
+      setTimeout(function(){burst(cx*0.5,cy*0.7,18);},180);
+      setTimeout(function(){burst(cx*1.5,cy*0.7,18);},320);
+    }
+  }
+  function claimAward(card){
+    var r=card.getBoundingClientRect();
+    var already=card.classList.contains('claimed');
+    if(!already){
+      var stamp=card.querySelector('.claim-stamp');
+      if(stamp)stamp.textContent=card.getAttribute('data-stamp')||'CLAIMED 😂';
+      card.classList.add('claimed');
+      card.setAttribute('aria-pressed','true');
+      burst(r.left+r.width/2,r.top+r.height/2,16);
+      updateClaimCounter();
+    }else{
+      burst(r.left+r.width/2,r.top+r.height/2,8);
+    }
+  }
+  claimable.forEach(function(card){
+    card.addEventListener('click',function(e){
+      if(e.target&&e.target.closest&&e.target.closest('button'))return;
+      claimAward(card);
+    });
+    card.addEventListener('keydown',function(e){
+      if(e.target!==card)return;
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();claimAward(card);}
+    });
+  });
+  /* Playful Panic Meter Widget */
+  var panicLevels=[
+    {pct:0,bar:8,color:'linear-gradient(90deg,var(--accent),var(--accent2))',msg:'0%: Impossible. Check again, an exam must be over 😂'},
+    {pct:35,bar:35,color:'linear-gradient(90deg,#1e9ac9,#4ecdc4)',msg:'35%: "Just revising a tiny bit" (already knows the whole syllabus)'},
+    {pct:68,bar:68,color:'linear-gradient(90deg,#f59e0b,#fbbf24)',msg:'68%: Speed-reading notes 5 minutes before the exam hall'},
+    {pct:92,bar:92,color:'linear-gradient(90deg,#f97316,#ef4444)',msg:'92%: "Bro I\'m literally going to fail this time 😭"'},
+    {pct:100,bar:100,color:'linear-gradient(90deg,#ec4899,#e11d48)',msg:'100%: "I didn\'t study anything" → Still gets 95%+ 🏆'}
+  ],panicIdx=0,
+    panicBtn=document.getElementById('panicBtn'),
+    panicFill=document.getElementById('panicFill'),
+    panicPct=document.getElementById('panicPct'),
+    panicMsg=document.getElementById('panicMsg');
+  if(panicBtn&&panicFill&&panicPct&&panicMsg){
+    panicBtn.addEventListener('click',function(){
+      panicIdx=(panicIdx+1)%panicLevels.length;
+      var lv=panicLevels[panicIdx];
+      panicFill.style.width=lv.bar+'%';
+      panicFill.style.background=lv.color;
+      panicPct.textContent=lv.pct+'%';
+      panicMsg.textContent=lv.msg;
+      if(lv.pct===100){
+        var pr=panicBtn.getBoundingClientRect();
+        burst(pr.left+pr.width/2,pr.top,20);
+      }
+    });
+  }
+  /* Printable / Shareable Official Certificate */
+  var certWrap=document.getElementById('certWrap'),
+      toggleCertBtn=document.getElementById('toggleCertBtn'),
+      closeCertBtn=document.getElementById('closeCertBtn'),
+      printCertBtn=document.getElementById('printCertBtn'),
+      printInsideCertBtn=document.getElementById('printInsideCertBtn'),
+      shareCertBtn=document.getElementById('shareCertBtn');
+  function openCertificate(scrollToIt){
+    if(!certWrap)return;
+    certWrap.classList.add('open');
+    if(toggleCertBtn)toggleCertBtn.textContent='📜 Hide Certificate';
+    if(scrollToIt){
+      setTimeout(function(){certWrap.scrollIntoView({behavior:'smooth',block:'center'});},220);
+    }
+  }
+  if(toggleCertBtn&&certWrap){
+    toggleCertBtn.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(certWrap.classList.contains('open')){
+        certWrap.classList.remove('open');
+        toggleCertBtn.textContent='📜 Official Certificate';
+      }else{
+        openCertificate(true);
+      }
+    });
+  }
+  if(closeCertBtn&&certWrap){
+    closeCertBtn.addEventListener('click',function(){
+      certWrap.classList.remove('open');
+      if(toggleCertBtn)toggleCertBtn.textContent='📜 Official Certificate';
+    });
+  }
+  function triggerPrint(e){
+    if(e)e.stopPropagation();
+    openCertificate(false);
+    window.print();
+  }
+  if(printCertBtn)printCertBtn.addEventListener('click',triggerPrint);
+  if(printInsideCertBtn)printInsideCertBtn.addEventListener('click',triggerPrint);
+  if(shareCertBtn){
+    shareCertBtn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var shareText='Tejal won the "Bestest Friend Ever Award 💖" (plus all 5 Nervous Topper Awards 🏆)!';
+      var shareUrl=window.location.href.split('?')[0];
+      if(navigator.share){
+        navigator.share({title:'Official Bestest Friend Ever Award 👑',text:shareText,url:shareUrl}).catch(function(){});
+      }else if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(shareText+' '+shareUrl).then(function(){
+          shareCertBtn.textContent='Copied! ✨';
+          setTimeout(function(){shareCertBtn.textContent='💌 Share';},1800);
+        },function(){openCertificate(true);});
+      }else{
+        openCertificate(true);
+      }
     });
   }
   var sb=document.getElementById('secretBtn'),sc=document.getElementById('secretCard'),sh=document.getElementById('hint');
@@ -620,15 +1038,153 @@ button.open{animation:btnglow 2s ease-in-out infinite}
           var r=en.target.getBoundingClientRect();
           burst(window.innerWidth/2,r.top+r.height/2,22);
         }
+        if (save) { try { localStorage.setItem('letter-theme', mode); } catch (e) { } }
+      }
+      try {
+        var savedTheme = localStorage.getItem('letter-theme');
+        applyTheme(savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : currentTheme(), false);
+      } catch (e) { applyTheme(currentTheme(), false); }
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+        });
+      }
+      function updateProgress() {
+        if (!progressBar) return;
+        var doc = document.documentElement, max = doc.scrollHeight - window.innerHeight;
+        var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY || window.pageYOffset) / max * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+      try {
+        for (var i = 0; i < 16; i++) {
+          var s = document.createElement('span');
+          s.textContent = emojis[i % emojis.length];
+          s.style.left = (Math.random() * 96) + '%';
+          s.style.fontSize = (14 + Math.random() * 18) + 'px';
+          s.style.animationDuration = (9 + Math.random() * 10) + 's';
+          s.style.animationDelay = (Math.random() * 12) + 's';
+          box.appendChild(s);
+        }
+      } catch (e) { }
+      try {
+        var bg = document.getElementById('bg');
+        for (var j = 0; j < 22; j++) {
+          var sp = document.createElement('i');
+          sp.className = 'spark';
+          sp.style.left = (Math.random() * 100) + '%';
+          sp.style.top = (Math.random() * 100) + '%';
+          sp.style.animationDuration = (2.5 + Math.random() * 3.5) + 's';
+          sp.style.animationDelay = (Math.random() * 5) + 's';
+          bg.appendChild(sp);
+        }
+        for (var q = 0; q < 10; q++) {
+          var pt = document.createElement('span');
+          pt.className = 'petal';
+          pt.textContent = '🫧';
+          pt.style.left = (Math.random() * 100) + '%';
+          pt.style.fontSize = (14 + Math.random() * 10) + 'px';
+          pt.style.setProperty('--sx', (Math.random() * 120 - 60) + 'px');
+          pt.style.animationDuration = (12 + Math.random() * 10) + 's';
+          pt.style.animationDelay = (Math.random() * 14) + 's';
+          bg.appendChild(pt);
+        }
+      } catch (e) { }
+      var io = null;
+      if ('IntersectionObserver' in window) {
+        io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+          });
+        }, { threshold: .2 });
+        paras.forEach(function (p) { io.observe(p); });
+      } else { paras.forEach(function (p) { p.classList.add('show'); }); }
+      function burst(x, y, n) {
+        var set = ['💙', '🩵', '💕', '✨', '🫧', '💫'], setOld = ['❤️', '💖', '💕', '✨', '🌸', '💗'];
+        for (var k = 0; k < n; k++) {
+          var b = document.createElement('span');
+          b.className = 'burst';
+          b.textContent = set[k % set.length];
+          b.style.left = x + 'px'; b.style.top = y + 'px';
+          var a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 170;
+          b.style.setProperty('--dx', Math.cos(a) * d + 'px');
+          b.style.setProperty('--dy', (Math.sin(a) * d - 40) + 'px');
+          b.style.setProperty('--r', (Math.random() * 120 - 60) + 'deg');
+          document.body.appendChild(b);
+          setTimeout((function (el) { return function () { el.remove(); }; })(b), 1600);
+        }
+      }
+      var isOpening = false;
+      function openLetter() {
+        if (isOpening) return;
+        isOpening = true;
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seal = cover.querySelector('.wax-seal');
+        var sr = seal ? seal.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+        if (reduced) {
+          document.body.classList.add('open');
+          cover.classList.add('gone');
+          window.scrollTo(0, 0);
+          updateProgress();
+          return;
+        }
+        cover.classList.add('opening');
+        setTimeout(function () {
+          burst(sr.left + sr.width / 2, sr.top + sr.height / 2, 28);
+        }, 220);
+        setTimeout(function () {
+          document.body.classList.add('open');
+          cover.classList.add('gone');
+          window.scrollTo(0, 0);
+          updateProgress();
+        }, 920);
+      }
+      document.getElementById('openBtn').addEventListener('click', openLetter);
+      var envBtn = document.getElementById('envelopeBtn');
+      if (envBtn) {
+        envBtn.addEventListener('click', openLetter);
+        envBtn.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); }
+        });
+      }
+      var sb = document.getElementById('secretBtn'), sc = document.getElementById('secretCard'), sh = document.getElementById('hint');
+      if (sb && sc) {
+        sb.addEventListener('click', function () {
+          var r = sb.getBoundingClientRect();
+          burst(r.left + r.width / 2, r.top + r.height / 2, sc.classList.contains('open') ? 12 : 26);
+          if (sc.classList.contains('open')) return;
+          var p = sc.querySelector('p'), words = p.textContent.trim().split(/\s+/);
+          p.textContent = '';
+          words.forEach(function (w, i) {
+            var s = document.createElement('span');
+            s.className = 'w'; s.textContent = w;
+            s.style.animationDelay = (0.5 + i * 0.22) + 's';
+            p.appendChild(s);
+          });
+          sc.classList.add('open');
+          if (sh) sh.style.visibility = 'hidden';
+          setTimeout(function () { sc.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350);
+        });
+      }
+      var fin = document.querySelector('.paper p.final');
+      if (fin && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (en) {
+            if (en.isIntersecting) {
+              var r = en.target.getBoundingClientRect();
+              burst(window.innerWidth / 2, r.top + r.height / 2, 22);
+            }
+          });
+        }, { threshold: .9 }).observe(fin);
+      }
+      document.getElementById('replay').addEventListener('click', function () {
+        paras.forEach(function (p) { p.classList.remove('show'); if (io) io.observe(p); });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateProgress();
       });
-    },{threshold:.9}).observe(fin);
-  }
-  document.getElementById('replay').addEventListener('click',function(){
-    paras.forEach(function(p){p.classList.remove('show');if(io)io.observe(p);});
-    window.scrollTo({top:0,behavior:'smooth'});
-    updateProgress();
-  });
-})();
-</script>
+    })();
+  </script>
 </body>
+
 </html>
