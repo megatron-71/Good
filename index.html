@@ -1038,153 +1038,16 @@ button.open{animation:btnglow 2s ease-in-out infinite}
           var r=en.target.getBoundingClientRect();
           burst(window.innerWidth/2,r.top+r.height/2,22);
         }
-        if (save) { try { localStorage.setItem('letter-theme', mode); } catch (e) { } }
-      }
-      try {
-        var savedTheme = localStorage.getItem('letter-theme');
-        applyTheme(savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : currentTheme(), false);
-      } catch (e) { applyTheme(currentTheme(), false); }
-      if (themeBtn) {
-        themeBtn.addEventListener('click', function () {
-          applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
-        });
-      }
-      function updateProgress() {
-        if (!progressBar) return;
-        var doc = document.documentElement, max = doc.scrollHeight - window.innerHeight;
-        var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY || window.pageYOffset) / max * 100)) : 0;
-        progressBar.style.width = pct.toFixed(1) + '%';
-      }
-      window.addEventListener('scroll', updateProgress, { passive: true });
-      window.addEventListener('resize', updateProgress);
-      try {
-        for (var i = 0; i < 16; i++) {
-          var s = document.createElement('span');
-          s.textContent = emojis[i % emojis.length];
-          s.style.left = (Math.random() * 96) + '%';
-          s.style.fontSize = (14 + Math.random() * 18) + 'px';
-          s.style.animationDuration = (9 + Math.random() * 10) + 's';
-          s.style.animationDelay = (Math.random() * 12) + 's';
-          box.appendChild(s);
-        }
-      } catch (e) { }
-      try {
-        var bg = document.getElementById('bg');
-        for (var j = 0; j < 22; j++) {
-          var sp = document.createElement('i');
-          sp.className = 'spark';
-          sp.style.left = (Math.random() * 100) + '%';
-          sp.style.top = (Math.random() * 100) + '%';
-          sp.style.animationDuration = (2.5 + Math.random() * 3.5) + 's';
-          sp.style.animationDelay = (Math.random() * 5) + 's';
-          bg.appendChild(sp);
-        }
-        for (var q = 0; q < 10; q++) {
-          var pt = document.createElement('span');
-          pt.className = 'petal';
-          pt.textContent = '🫧';
-          pt.style.left = (Math.random() * 100) + '%';
-          pt.style.fontSize = (14 + Math.random() * 10) + 'px';
-          pt.style.setProperty('--sx', (Math.random() * 120 - 60) + 'px');
-          pt.style.animationDuration = (12 + Math.random() * 10) + 's';
-          pt.style.animationDelay = (Math.random() * 14) + 's';
-          bg.appendChild(pt);
-        }
-      } catch (e) { }
-      var io = null;
-      if ('IntersectionObserver' in window) {
-        io = new IntersectionObserver(function (es) {
-          es.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
-          });
-        }, { threshold: .2 });
-        paras.forEach(function (p) { io.observe(p); });
-      } else { paras.forEach(function (p) { p.classList.add('show'); }); }
-      function burst(x, y, n) {
-        var set = ['💙', '🩵', '💕', '✨', '🫧', '💫'], setOld = ['❤️', '💖', '💕', '✨', '🌸', '💗'];
-        for (var k = 0; k < n; k++) {
-          var b = document.createElement('span');
-          b.className = 'burst';
-          b.textContent = set[k % set.length];
-          b.style.left = x + 'px'; b.style.top = y + 'px';
-          var a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 170;
-          b.style.setProperty('--dx', Math.cos(a) * d + 'px');
-          b.style.setProperty('--dy', (Math.sin(a) * d - 40) + 'px');
-          b.style.setProperty('--r', (Math.random() * 120 - 60) + 'deg');
-          document.body.appendChild(b);
-          setTimeout((function (el) { return function () { el.remove(); }; })(b), 1600);
-        }
-      }
-      var isOpening = false;
-      function openLetter() {
-        if (isOpening) return;
-        isOpening = true;
-        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var seal = cover.querySelector('.wax-seal');
-        var sr = seal ? seal.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
-        if (reduced) {
-          document.body.classList.add('open');
-          cover.classList.add('gone');
-          window.scrollTo(0, 0);
-          updateProgress();
-          return;
-        }
-        cover.classList.add('opening');
-        setTimeout(function () {
-          burst(sr.left + sr.width / 2, sr.top + sr.height / 2, 28);
-        }, 220);
-        setTimeout(function () {
-          document.body.classList.add('open');
-          cover.classList.add('gone');
-          window.scrollTo(0, 0);
-          updateProgress();
-        }, 920);
-      }
-      document.getElementById('openBtn').addEventListener('click', openLetter);
-      var envBtn = document.getElementById('envelopeBtn');
-      if (envBtn) {
-        envBtn.addEventListener('click', openLetter);
-        envBtn.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); }
-        });
-      }
-      var sb = document.getElementById('secretBtn'), sc = document.getElementById('secretCard'), sh = document.getElementById('hint');
-      if (sb && sc) {
-        sb.addEventListener('click', function () {
-          var r = sb.getBoundingClientRect();
-          burst(r.left + r.width / 2, r.top + r.height / 2, sc.classList.contains('open') ? 12 : 26);
-          if (sc.classList.contains('open')) return;
-          var p = sc.querySelector('p'), words = p.textContent.trim().split(/\s+/);
-          p.textContent = '';
-          words.forEach(function (w, i) {
-            var s = document.createElement('span');
-            s.className = 'w'; s.textContent = w;
-            s.style.animationDelay = (0.5 + i * 0.22) + 's';
-            p.appendChild(s);
-          });
-          sc.classList.add('open');
-          if (sh) sh.style.visibility = 'hidden';
-          setTimeout(function () { sc.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350);
-        });
-      }
-      var fin = document.querySelector('.paper p.final');
-      if (fin && 'IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) {
-          es.forEach(function (en) {
-            if (en.isIntersecting) {
-              var r = en.target.getBoundingClientRect();
-              burst(window.innerWidth / 2, r.top + r.height / 2, 22);
-            }
-          });
-        }, { threshold: .9 }).observe(fin);
-      }
-      document.getElementById('replay').addEventListener('click', function () {
-        paras.forEach(function (p) { p.classList.remove('show'); if (io) io.observe(p); });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        updateProgress();
       });
-    })();
-  </script>
+    },{threshold:.9}).observe(fin);
+  }
+  document.getElementById('replay').addEventListener('click',function(){
+    paras.forEach(function(p){p.classList.remove('show');if(io)io.observe(p);});
+    window.scrollTo({top:0,behavior:'smooth'});
+    updateProgress();
+  });
+})();
+</script>
 </body>
 
 </html>
